@@ -81,7 +81,9 @@ Cilj je pružiti brz, interaktivan i edukativan sistem za upravljanje zadacima.
 1. Clone repo i uđi u backend folder:  
 ```bash
 cd backend
-Kreiraj appsettings.json sa konekcijom na bazu i JWT podešavanjima:
+```
+2. Kreiraj appsettings.json sa konekcijom na bazu i JWT podešavanjima:
+```
 {
   "Logging": {
     "LogLevel": {
@@ -96,7 +98,9 @@ Kreiraj appsettings.json sa konekcijom na bazu i JWT podešavanjima:
   "AllowedHosts": "*",
   "TokenKey": "super secret key JAFLFKAJSLFKJASLKFALSKJFKLASJFLKJASKLFJAKLSJFLAJSKLFJASKLFJALKSFJAKLSFKJLAFSFMSLKLČFS"
 }
-Kreiraj appsettings.json i u WorkerService folderu:
+```
+3. Kreiraj appsettings.json i u WorkerService folderu:
+```
 {
   "Logging": {
     "LogLevel": {
@@ -109,7 +113,59 @@ Kreiraj appsettings.json i u WorkerService folderu:
     "HangfireConnection": "Server=.;Database=ToDoDiligentHangfireDb;Trusted_Connection=True;TrustServerCertificate=True"
   }
 }
-Pokreni migracije i seed podatke (ako ih ima):
+```
+4.Pokreni migracije i seed podatke (ako ih ima):
+```
 Add-Migration Initial
 Update-Database
+```
 Backend će biti dostupan na https://localhost:7069.
+
+### Frontend
+1. Frontend se nalazi na root projeta
+2. Instaliraj zavistnosti
+```
+npm install
+```
+3. Kreiraj .env fajl u root-u frontend-a:
+```
+VITE_API_URL=https://localhost:7069/api
+VITE_SOCKET_APP_API_URL=https://localhost:7069
+```
+4. Pokreni frontend:
+```
+vite
+```
+Frontend će biti dostupan na http://localhost:5173 (default Vite port).
+## Pokretanje u razvoju
+
+Pokreni backend i frontend simultano
+
+Login sa inicijalnim korisnikom (ili kreiraj novog)
+
+SignalR automatski povezuje hub i push-uje promene zadataka u real-time
+
+Frontend redirect i toast notifications kada korisnik nije autorizovan
+
+Refresh token flow: frontend automatski pokušava refresh kada JWT istekne
+
+## Key Notes
+SignalR Hub: koristi token iz frontend store-a. Ako korisnik nije login-ovan, veza neće biti kreirana
+
+CORS: backend mora dozvoliti origin frontend-a (http://localhost:5173) sa AllowCredentials()
+
+Background jobs: Hangfire recurring jobs i WorkerService izvršavaju periodične zadatke
+
+Global error handling i validacija: backend validacija, frontend Formik + Yup
+
+OpenAPI generator: olakšava integraciju API-ja na frontend
+
+Zustand i MobX: kombinacija za upravljanje lokalnim i globalnim state-om
+
+Toast notifications: React Toastify za obaveštenja o session expire, CRUD akcijama i greškama
+## Future Improvements
+Implementacija React Query za optimizaciju fetching-a i caching podataka
+
+Jedinično i integraciono testiranje frontend-a i backend-a
+
+Dokerizacija i docker compose
