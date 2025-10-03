@@ -21,8 +21,8 @@ namespace API.Extension
 
             services.AddDbContext<DataContext>(opt =>
                 opt.UseSqlServer(config.GetConnectionString("DefaultConnection"), b => b.MigrationsAssembly("ToDoDiligent")));
-            services.AddHangfire(config =>
-                config.UseSqlServerStorage("Data Source=hangfire.db;"));
+                services.AddHangfire(hangfireConfig =>
+hangfireConfig.UseSqlServerStorage(config.GetConnectionString("HangfireConnection")));
             services.AddHangfireServer();
 
             services.AddCors(opt => {
