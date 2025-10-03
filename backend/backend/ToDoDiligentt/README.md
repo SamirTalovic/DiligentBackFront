@@ -119,6 +119,7 @@ cd backend
 Add-Migration Initial
 Update-Database
 ```
+5. Backend se pokrece uz pomoc konfiguracije na visual studio tako sto se Api file i Working service pokrecu odjednom
 Backend će biti dostupan na https://localhost:7069.
 
 ### Frontend
