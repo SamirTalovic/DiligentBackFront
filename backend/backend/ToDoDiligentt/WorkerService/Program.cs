@@ -1,4 +1,4 @@
-﻿using Hangfire;
+using Hangfire;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -30,13 +30,16 @@ IHost host = Host.CreateDefaultBuilder(args)
     })
     .Build();
 
-// Register recurring job safely after host built
+/// Register recurring job safely after host built
 using (var scope = host.Services.CreateScope())
 {
+    var db = scope.ServiceProvider.GetRequiredService<DataContext>();
+    db.Database.Migrate(); // applies migrations, creates db if missing
+
     var recurringJobManager = scope.ServiceProvider.GetRequiredService<IRecurringJobManager>();
     var cleanupService = scope.ServiceProvider.GetRequiredService<ITodoCleanupService>();
 
-    // Schedule recurring job using service-based API
+    // Schedule recurring job
     recurringJobManager.AddOrUpdate(
         "delete-old-todos",
         () => cleanupService.DeleteOldTodosAsync(),
