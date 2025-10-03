@@ -1,0 +1,27 @@
+version: "3.9"
+
+services:
+  tododiligent:
+    build:
+      context: ./ToDoDiligent
+      dockerfile: Dockerfile
+    container_name: tododiligent
+    ports:
+      - "5007:5007"    # HTTP
+      - "7069:7069"    # HTTPS
+    networks:
+      - todonetwork
+
+  workerservice:
+    build:
+      context: ./WorkerService
+      dockerfile: Dockerfile
+    container_name: workerservice
+    depends_on:
+      - tododiligent
+    networks:
+      - todonetwork
+
+networks:
+  todonetwork:
+    driver: bridge

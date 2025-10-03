@@ -1,0 +1,93 @@
+## Ignore Visual Studio temporary files, build results, and
+## user-specific files
+
+# User-specific files
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# MonoDevelop
+*.userprefs
+
+# Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# Visual Studio Code
+.vscode/
+
+# Visual Studio temporary files, auto-generated files
+*.cache
+*.ilk
+*.meta
+*.obj
+*.iobj
+*.pch
+*.pdb
+*.ipdb
+*.pgc
+*.pgd
+*.rsp
+*.sbr
+*.tlb
+*.tli
+*.tlh
+*.tmp
+*.tmp_proj
+*.log
+*.vspscc
+*_i.c
+*_p.c
+*_h.h
+*.bak
+*.backup
+*.BLOB
+*.orig
+*.rej
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.vs
+
+# Others
+*.dbmdl
+*.dbproj.schemaview
+*.jfm
+*.ncb
+*.sdf
+*.cachefile
+*.db
+*.sqlite
+*.DS_Store
+*.class
+*.dll
+*.exe
+*.pdb
+*.so
+*.dylib
+
+# Rider
+.idea/
+
+# npm packages
+node_modules/
+
+# Logs
+*.log
+
+# Environment files
+.env
