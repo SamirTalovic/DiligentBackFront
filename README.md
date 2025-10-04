@@ -1,47 +1,172 @@
-# Getting Started with Create React App
+# Todo Application
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## Pregled projekta
 
-## Available Scripts
+Ovo je edukativna aplikacija za upravljanje zadacima (Todo app) koja koristi **React + TypeScript** za frontend i **.NET 8** za backend. Aplikacija demonstrira moderne pristupe u razvoju, uključujući:
 
-In the project directory, you can run:
+- CQRS + MediatR pattern u backendu  
+- SignalR za real-time obaveštavanje  
+- JWT + refresh token authentication  
+- MobX i Zustand za state management na frontend-u  
+- Formik + Yup za validaciju formi  
+- Background jobs sa Hangfire i WorkerService  
+- Future improvements: React Query za fetching i caching podataka  
 
-### `npm start`
+Cilj je pružiti brz, interaktivan i edukativan sistem za upravljanje zadacima.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+---
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+## Arhitektura
 
-### `npm test`
+### Backend (.NET 8)
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+**Layers / Modules:**
 
-### `npm run build`
+- **API:** REST endpoints za autentifikaciju, Todo items i SignalR hub  
+- **Application:** CQRS + MediatR i poslovna logika  
+- **Persistence:** Entity Framework Core za pristup bazi  
+- **Infrastructure:** servisi za SignalR, email, token handling, background jobs  
+- **Domain:** entiteti i osnovna pravila poslovanja  
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+**Ključne odluke:**
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+- CQRS + MediatR: jasna separacija komandi i upita  
+- JWT + Refresh tokens: osigurava sigurnu autentifikaciju  
+- SignalR: push notifikacije kada se Todo item menja  
+- Background jobs: Hangfire sa recurring job-ovima i WorkerService za periodične zadatke  
+- Global error handling i validacija  
+- OpenAPI generator za frontend integraciju  
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+**Kompromisi:**
 
-### `npm run eject`
+- Direktna implementacija CQRS povećava kompleksnost, ali omogućava skalabilnost  
+- SignalR koristi token-based autentifikaciju što zahteva dodatnu logiku  
+- Background jobs zahtevaju WorkerService i Hangfire konfiguraciju  
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+---
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### Frontend (React + TypeScript)
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+**Ključni delovi:**
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+- **State management:** MobX za lokalno stanje + Zustand za dodatne store-ove  
+- **UI Library:** MUI (Material UI)  
+- **Routing:** React Router v6  
+- **SignalR integration:** koristi env var za hub URL i token iz userStore  
+- **Form validation:** Formik + Yup  
+- **Authentication:** JWT + refresh token flow  
+- **Toast notifications:** React Toastify za obaveštenja  
 
-## Learn More
+**Kompromisi:**
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+- MobX olakšava lokalno stanje, ali može biti teže za debugging u velikim aplikacijama  
+- Real-time SignalR push se oslanja na backend token, što zahteva pažljivo upravljanje login/logout  
+- React Query nije implementiran zbog ograničenog vremena (future improvement)  
 
-To learn React, check out the [React documentation](https://reactjs.org/).
-"# ToDoDiligent_1" 
+---
+
+## Setup i pokretanje
+
+### Prerequisites
+
+- Node.js >= 18.x  
+- npm ili yarn  
+- .NET 8 SDK  
+- SQL Server ili bilo koja podržana baza  
+
+---
+
+### Backend
+
+1. Clone repo i uđi u backend folder:  
+```bash
+cd backend
+```
+2. Kreiraj appsettings.json sa konekcijom na bazu i JWT podešavanjima:
+```
+{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "ConnectionStrings": {
+    "DefaultConnection": "Server=.;Database=ToDoDiligenttDb;Trusted_Connection=True;TrustServerCertificate=True",
+    "HangfireConnection": "Server=.;Database=ToDoDiligentHangfireDb;Trusted_Connection=True;TrustServerCertificate=True"
+  },
+  "AllowedHosts": "*",
+  "TokenKey": "super secret key JAFLFKAJSLFKJASLKFALSKJFKLASJFLKJASKLFJAKLSJFLAJSKLFJASKLFJALKSFJAKLSFKJLAFSFMSLKLČFS"
+}
+```
+3. Kreiraj appsettings.json i u WorkerService folderu:
+```
+{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.Hosting.Lifetime": "Information"
+    }
+  },
+  "ConnectionStrings": {
+    "DefaultConnection": "Server=.;Database=ToDoDiligentDb;Trusted_Connection=True;TrustServerCertificate=True",
+    "HangfireConnection": "Server=.;Database=ToDoDiligentHangfireDb;Trusted_Connection=True;TrustServerCertificate=True"
+  }
+}
+```
+4.Pokreni migracije i seed podatke (ako ih ima):
+```
+Add-Migration Initial
+Update-Database
+```
+5. Backend se pokrece uz pomoc konfiguracije na visual studio tako sto se Api file i Working service pokrecu odjednom
+Backend će biti dostupan na https://localhost:7069.
+
+### Frontend
+1. Frontend se nalazi na root projeta
+2. Instaliraj zavistnosti
+```
+npm install
+```
+3. Kreiraj .env fajl u root-u frontend-a:
+```
+VITE_API_URL=https://localhost:7069/api
+VITE_SOCKET_APP_API_URL=https://localhost:7069
+```
+4. Pokreni frontend:
+```
+vite
+```
+Frontend će biti dostupan na http://localhost:5173 (default Vite port).
+## Pokretanje u razvoju
+
+Pokreni backend i frontend simultano
+
+Login sa inicijalnim korisnikom (ili kreiraj novog)
+
+SignalR automatski povezuje hub i push-uje promene zadataka u real-time
+
+Frontend redirect i toast notifications kada korisnik nije autorizovan
+
+Refresh token flow: frontend automatski pokušava refresh kada JWT istekne
+
+## Key Notes
+SignalR Hub: koristi token iz frontend store-a. Ako korisnik nije login-ovan, veza neće biti kreirana
+
+CORS: backend mora dozvoliti origin frontend-a (http://localhost:5173) sa AllowCredentials()
+
+Background jobs: Hangfire recurring jobs i WorkerService izvršavaju periodične zadatke
+
+Global error handling i validacija: backend validacija, frontend Formik + Yup
+
+OpenAPI generator: olakšava integraciju API-ja na frontend
+
+Zustand i MobX: kombinacija za upravljanje lokalnim i globalnim state-om
+
+Toast notifications: React Toastify za obaveštenja o session expire, CRUD akcijama i greškama
+## Future Improvements
+Implementacija React Query za optimizaciju fetching-a i caching podataka
+
+Jedinično i integraciono testiranje frontend-a i backend-a
+
+Dokerizacija i docker compose
